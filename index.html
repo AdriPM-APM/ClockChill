@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Reloj Animado y Motivación</title>
+  <style>
+    :root {
+      --spring-bg: #E8F5E9;
+      --summer-bg: #FFF3E0;
+      --autumn-bg: #FBE9E7;
+      --winter-bg: #E3F2FD;
+      --text-color: #333;
+      --clock-bg: rgba(255, 255, 255, 0.8);
+      --accent: #FF7043;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-start;
+      min-height: 100vh;
+      font-family: 'Segoe UI', sans-serif;
+      color: var(--text-color);
+      transition: background 0.5s;
+      padding: 20px;
+    }
+
+    /* Estaciones */
+    body.spring { background: var(--spring-bg); }
+    body.summer { background: var(--summer-bg); }
+    body.autumn { background: var(--autumn-bg); }
+    body.winter { background: var(--winter-bg); }
+
+    /* Reloj */
+    #clock {
+      background: var(--clock-bg);
+      backdrop-filter: blur(10px);
+      padding: 20px 40px;
+      border-radius: 12px;
+      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+      margin-top: 40px;
+      font-size: 2.5rem;
+      font-variant-numeric: tabular-nums;
+      display: inline-flex;
+      align-items: center;
+      position: relative;
+      transition: transform 0.2s ease;
+    }
+    #clock.tick {
+      transform: scale(1.05);
+    }
+    .colon {
+      animation: blink 1s steps(1) infinite;
+      color: var(--accent);
+    }
+    @keyframes blink {
+      0%, 50% { opacity: 1; }
+      51%, 100% { opacity: 0; }
+    }
+
+    /* Mensaje motivacional */
+    #message {
+      margin-top: 30px;
+      text-align: center;
+      max-width: 800px;
+      font-size: 1.4rem;
+      line-height: 1.4;
+      padding: 0 20px;
+      opacity: 0;
+      animation: fadeIn 0.8s ease forwards;
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Sabías que */
+    #fact {
+      margin-top: auto;
+      padding-top: 50px;
+      border-top: 1px solid rgba(0,0,0,0.2);
+      width: 100%;
+      max-width: 800px;
+      text-align: center;
+      font-size: 1rem;
+      color: #555;
+    }
+  </style>
+</head>
+<body>
+  <div id="clock">00<span class="colon">:</span>00<span class="colon">:</span>00<span class="colon">:</span>000  00/00/0000</div>
+  <div id="message">¡La motivación está en camino!</div>
+  <div id="fact"></div>
+
+  <script>
+    /* Detectar estación */
+    function applySeason() {
+      const m = new Date().getMonth() + 1;
+      let season = 'winter';
+      if (m >= 3 && m <= 5) season = 'spring';
+      else if (m >= 6 && m <= 8) season = 'summer';
+      else if (m >= 9 && m <= 11) season = 'autumn';
+      document.body.classList.add(season);
+    }
+
+    /* Mensajes reales + placeholders hasta 400 */
+    const realQuotes = [
+      "El éxito no es la clave de la felicidad. La felicidad es la clave del éxito.",
+      "La mejor manera de predecir el futuro es crearlo.",
+      "No cuentes los días, haz que los días cuenten.",
+      "La única forma de lograr lo imposible es creer que es posible.",
+      "La perseverancia es la madre del éxito.",
+      "Cree en ti y todo será posible.",
+      "El dolor es temporal. El renunciamiento es para siempre.",
+      "Atrévete a soñar en grande.",
+      "Cada día es una nueva oportunidad.",
+      "Tu actitud determina tu altitud.",
+      "No te detengas hasta estar orgulloso.",
+      "La disciplina es el puente entre metas y logros.",
+      "El fracaso es la oportunidad de comenzar de nuevo con más inteligencia.",
+      "La rutina es enemiga de la excelencia.",
+      "La acción es la clave fundamental de todo éxito.",
+      "No esperes. El tiempo nunca será justo.",
+      "Si puedes soñarlo, puedes lograrlo.",
+      "Cada gran logro comienza con la decisión de intentarlo.",
+      "La única limitación es la que tú mismo te pones.",
+      "Hoy es el primer día del resto de tu vida."
+    ];
+    const motivationalMessages = [...realQuotes];
+    for (let i = realQuotes.length; i < 400; i++) {
+      motivationalMessages.push(`Motivación ${i+1}: cada paso te acerca a tu meta.`);
+    }
+
+    /* Mensajes de Año Nuevo */
+    const newYearMsgs = Array.from({length: 21}, (_, i) =>
+      `¡Feliz Año Nuevo! Semana ${i+1}: llena tus días de energía y objetivos claros.`
+    );
+
+    /* Sabías que */
+    const facts = [
+      "El corazón de una ballena azul es tan grande que un humano podría nadar por sus arterias.",
+      "Los pulpos tienen tres corazones y sangre de color azul.",
+      "Las abejas pueden reconocer rostros humanos.",
+      "Júpiter podría contener 1.300 Tierras en su interior.",
+      "Los árboles se comunican entre sí por señales químicas bajo tierra.",
+      "La luz del Sol tarda 8 minutos y 20 segundos en llegar a la Tierra.",
+      "Las medusas llevan más de 500 millones de años en el planeta.",
+      "Un solo rayo tiene energía para tostar 100.000 rebanadas de pan.",
+      "Las hormigas pueden levantar hasta 50 veces su propio peso.",
+      "Venus gira en sentido contrario a la mayoría de planetas."
+    ];
+
+    function random(arr) {
+      return arr[Math.floor(Math.random() * arr.length)];
+    }
+
+    function showFact() {
+      document.getElementById('fact').textContent = "¿Sabías que?: " + random(facts);
+    }
+
+    /* Actualiza reloj y provoca animación */
+    const clockEl = document.getElementById('clock');
+    function updateClock() {
+      const now = new Date();
+      const h = String(now.getHours()).padStart(2,'0');
+      const m = String(now.getMinutes()).padStart(2,'0');
+      const s = String(now.getSeconds()).padStart(2,'0');
+      const ms = String(now.getMilliseconds()).padStart(3,'0');
+      const d = String(now.getDate()).padStart(2,'0');
+      const mo = String(now.getMonth()+1).padStart(2,'0');
+      const y = now.getFullYear();
+      clockEl.innerHTML = 
+        `${h}<span class="colon">:</span>` +
+        `${m}<span class="colon">:</span>` +
+        `${s}<span class="colon">:</span>` +
+        `${ms}&nbsp;&nbsp;${d}/${mo}/${y}`;
+      // Animación de pulso
+      clockEl.classList.add('tick');
+      setTimeout(() => clockEl.classList.remove('tick'), 100);
+    }
+
+    /* Mensaje motivacional */
+    const msgEl = document.getElementById('message');
+    function updateMessage() {
+      const now = new Date();
+      const month = now.getMonth()+1;
+      const day = now.getDate();
+      const pool = (month === 1 && day <= 21) ? newYearMsgs : motivationalMessages;
+      msgEl.textContent = random(pool);
+      // Forzar animación restart
+      msgEl.style.animation = 'none';
+      requestAnimationFrame(() => {
+        msgEl.style.animation = '';
+      });
+    }
+
+    /* Inicialización */
+    applySeason();
+    showFact();
+    updateClock();
+    updateMessage();
+
+    setInterval(updateClock, 10);
+    setInterval(updateMessage, 60_000);
+  </script>
+</body>
+</html>
