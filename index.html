@@ -1,209 +1,260 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-  <meta charset="UTF-8">
-  <title>Reloj Animado y Motivación</title>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Reloj Moderno + Minijuegos</title>
   <style>
-    :root {
-      --spring-bg: #E8F5E9;
-      --summer-bg: #FFF3E0;
-      --autumn-bg: #FBE9E7;
-      --winter-bg: #E3F2FD;
-      --text-color: #333;
-      --clock-bg: rgba(255, 255, 255, 0.8);
-      --accent: #FF7043;
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
     }
-    * { box-sizing: border-box; margin: 0; padding: 0; }
 
     body {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: flex-start;
+      background: linear-gradient(135deg, #1a2a6c, #b21f1f, #1a2a6c);
+      color: white;
       min-height: 100vh;
-      font-family: 'Segoe UI', sans-serif;
-      color: var(--text-color);
-      transition: background 0.5s;
       padding: 20px;
     }
 
-    /* Estaciones */
-    body.spring { background: var(--spring-bg); }
-    body.summer { background: var(--summer-bg); }
-    body.autumn { background: var(--autumn-bg); }
-    body.winter { background: var(--winter-bg); }
+    .container {
+      max-width: 1000px;
+      margin: 0 auto;
+    }
 
     /* Reloj */
-    #clock {
-      background: var(--clock-bg);
-      backdrop-filter: blur(10px);
-      padding: 20px 40px;
-      border-radius: 12px;
-      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
-      margin-top: 40px;
-      font-size: 2.5rem;
-      font-variant-numeric: tabular-nums;
-      display: inline-flex;
-      align-items: center;
+    #reloj {
+      font-size: 4rem;
+      text-align: center;
+      margin: 40px 0;
+      font-weight: 700;
+      text-shadow: 0 0 15px rgba(255,255,255,0.5);
       position: relative;
-      transition: transform 0.2s ease;
-    }
-    #clock.tick {
-      transform: scale(1.05);
-    }
-    .colon {
-      animation: blink 1s steps(1) infinite;
-      color: var(--accent);
-    }
-    @keyframes blink {
-      0%, 50% { opacity: 1; }
-      51%, 100% { opacity: 0; }
+      animation: pageFlip 1s infinite;
     }
 
-    /* Mensaje motivacional */
-    #message {
-      margin-top: 30px;
-      text-align: center;
-      max-width: 800px;
-      font-size: 1.4rem;
-      line-height: 1.4;
-      padding: 0 20px;
-      opacity: 0;
-      animation: fadeIn 0.8s ease forwards;
+    @keyframes pageFlip {
+      0%, 100% { transform: rotateX(0); }
+      50% { transform: rotateX(10deg); }
     }
-    @keyframes fadeIn {
-      from { opacity: 0; transform: translateY(10px); }
-      to { opacity: 1; transform: translateY(0); }
+
+    /* Minijuegos */
+    .minijuegos {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 20px;
+      justify-content: center;
+      margin: 40px 0;
+    }
+
+    .juego {
+      background: rgba(0,0,0,0.3);
+      padding: 20px;
+      border-radius: 15px;
+      width: 280px;
+      text-align: center;
+      position: relative;
+    }
+
+    .info-btn {
+      position: absolute;
+      top: 10px;
+      right: 10px;
+      background: #ffcc00;
+      color: #000;
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      font-weight: bold;
+    }
+
+    .info-text {
+      margin-top: 10px;
+      font-size: 0.9rem;
+      display: none;
+    }
+
+    .juego input, .juego button {
+      margin-top: 10px;
+      padding: 8px;
+      border-radius: 5px;
+      border: none;
+    }
+
+    .juego button {
+      background: #4CAF50;
+      color: white;
+      cursor: pointer;
     }
 
     /* Sabías que */
-    #fact {
-      margin-top: auto;
-      padding-top: 50px;
-      border-top: 1px solid rgba(0,0,0,0.2);
-      width: 100%;
-      max-width: 800px;
+    .curiosidades {
+      background: rgba(0,0,0,0.3);
+      padding: 20px;
+      border-radius: 15px;
+      margin-top: 30px;
+    }
+
+    .curiosidades h2 {
       text-align: center;
-      font-size: 1rem;
-      color: #555;
+      margin-bottom: 15px;
+    }
+
+    .curiosidades ul {
+      list-style: none;
+      columns: 2;
+      column-gap: 30px;
+    }
+
+    .curiosidades li {
+      margin-bottom: 8px;
+      break-inside: avoid;
+    }
+
+    @media (max-width: 600px) {
+      .curiosidades ul {
+        columns: 1;
+      }
+      #reloj {
+        font-size: 2.5rem;
+      }
     }
   </style>
 </head>
 <body>
-  <div id="clock">00<span class="colon">:</span>00<span class="colon">:</span>00<span class="colon">:</span>000  00/00/0000</div>
-  <div id="message">¡La motivación está en camino!</div>
-  <div id="fact"></div>
+  <div class="container">
+    <div id="reloj">00:00:00:000</div>
+
+    <div class="minijuegos">
+      <!-- Juego 1: Adivina el número -->
+      <div class="juego">
+        <div class="info-btn" onclick="toggleInfo(1)">ⓘ</div>
+        <h3>Adivina el número (1-10)</h3>
+        <input type="number" id="guess1" min="1" max="10" placeholder="Tu número">
+        <button onclick="jugarAdivina()">Enviar</button>
+        <div id="resultado1"></div>
+        <div class="info-text" id="info1">Intenta adivinar un número secreto entre 1 y 10. ¡Tienes una oportunidad!</div>
+      </div>
+
+      <!-- Juego 2: Reacción -->
+      <div class="juego">
+        <div class="info-btn" onclick="toggleInfo(2)">ⓘ</div>
+        <h3>Prueba tu reacción</h3>
+        <button id="btnReaccion" onclick="iniciarReaccion()">Haz clic cuando aparezca</button>
+        <div id="resultado2"></div>
+        <div class="info-text" id="info2">Haz clic lo más rápido posible después de que el botón cambie de color.</div>
+      </div>
+    </div>
+
+    <div class="curiosidades">
+      <h2>¿Sabías que?</h2>
+      <ul>
+        <li>El reloj atómico es tan preciso que perdería menos de un segundo en 100 millones de años.</li>
+        <li>El primer reloj de pulsera fue hecho para una mujer en 1868.</li>
+        <li>Hay más relojes en el mundo que personas.</li>
+        <li>El tiempo en la cima de una montaña pasa más rápido que al nivel del mar (relatividad).</li>
+        <li>El reloj más grande del mundo está en La Meca, Arabia Saudita.</li>
+        <li>Los antiguos egipcios dividieron el día en 24 horas.</li>
+        <li>El “segundo” fue originalmente 1/86400 del día solar medio.</li>
+        <li>El reloj de sol más antiguo data del año 1500 a.C.</li>
+        <li>En 1967, el segundo se redefinió usando átomos de cesio.</li>
+        <li>El reloj biológico humano se llama “ritmo circadiano”.</li>
+        <li>El reloj de la Torre del Reloj en Londres se llama “Big Ben” (aunque técnicamente es la campana).</li>
+        <li>El primer reloj digital fue inventado en 1956.</li>
+        <li>El tiempo no existe en la física cuántica como lo conocemos.</li>
+        <li>Los relojes de arena se usaban en la Edad Media para medir sermones.</li>
+        <li>El reloj más caro del mundo cuesta más de 50 millones de dólares.</li>
+        <li>El “horario de verano” fue propuesto por Benjamin Franklin como broma.</li>
+        <li>El reloj de cuco fue inventado en Alemania en el siglo XVIII.</li>
+        <li>La Tierra gira más lento cada año, por lo que los días se alargan.</li>
+        <li>El primer reloj de bolsillo apareció en el siglo XV.</li>
+        <li>El reloj de la Estación de Grand Central en Nueva York vale más que muchos coches.</li>
+        <li>En Japón, hay máquinas expendedoras de relojes.</li>
+        <li>El reloj más pequeño del mundo cabe en una célula humana.</li>
+        <li>El “Tiempo Universal Coordinado” (UTC) es el estándar mundial.</li>
+        <li>El reloj de flores de Ginebra tiene más de 6,500 plantas.</li>
+        <li>El primer reloj con alarma fue inventado en 1787.</li>
+        <li>El reloj de la Puerta del Sol en Madrid marca el “Kilómetro 0” de España.</li>
+        <li>Los astronautas envejecen ligeramente más lento en el espacio.</li>
+        <li>El reloj más antiguo aún funcionando tiene más de 600 años.</li>
+        <li>El sonido del “tic-tac” de un reloj imita el latido del corazón humano.</li>
+        <li>El reloj de Apple Watch consume más batería que cualquier otro reloj inteligente.</li>
+      </ul>
+    </div>
+  </div>
 
   <script>
-    /* Detectar estación */
-    function applySeason() {
-      const m = new Date().getMonth() + 1;
-      let season = 'winter';
-      if (m >= 3 && m <= 5) season = 'spring';
-      else if (m >= 6 && m <= 8) season = 'summer';
-      else if (m >= 9 && m <= 11) season = 'autumn';
-      document.body.classList.add(season);
+    // Reloj con milisegundos
+    function actualizarReloj() {
+      const ahora = new Date();
+      const h = String(ahora.getHours()).padStart(2, '0');
+      const m = String(ahora.getMinutes()).padStart(2, '0');
+      const s = String(ahora.getSeconds()).padStart(2, '0');
+      const ms = String(ahora.getMilliseconds()).padStart(3, '0');
+      document.getElementById('reloj').textContent = `${h}:${m}:${s}:${ms}`;
+    }
+    setInterval(actualizarReloj, 10); // Actualiza cada 10ms para suavidad
+
+    // Minijuego 1: Adivina el número
+    let numeroSecreto = Math.floor(Math.random() * 10) + 1;
+    function jugarAdivina() {
+      const input = document.getElementById('guess1');
+      const resultado = document.getElementById('resultado1');
+      const valor = parseInt(input.value);
+      if (isNaN(valor) || valor < 1 || valor > 10) {
+        resultado.textContent = "¡Elige un número del 1 al 10!";
+        return;
+      }
+      if (valor === numeroSecreto) {
+        resultado.textContent = "¡Correcto! 🎉";
+        resultado.style.color = "#4CAF50";
+        numeroSecreto = Math.floor(Math.random() * 10) + 1; // Nuevo número
+      } else {
+        resultado.textContent = `Incorrecto. Era ${numeroSecreto}.`;
+        resultado.style.color = "#ff5252";
+        numeroSecreto = Math.floor(Math.random() * 10) + 1;
+      }
+      input.value = "";
     }
 
-    /* Mensajes reales + placeholders hasta 400 */
-    const realQuotes = [
-      "El éxito no es la clave de la felicidad. La felicidad es la clave del éxito.",
-      "La mejor manera de predecir el futuro es crearlo.",
-      "No cuentes los días, haz que los días cuenten.",
-      "La única forma de lograr lo imposible es creer que es posible.",
-      "La perseverancia es la madre del éxito.",
-      "Cree en ti y todo será posible.",
-      "El dolor es temporal. El renunciamiento es para siempre.",
-      "Atrévete a soñar en grande.",
-      "Cada día es una nueva oportunidad.",
-      "Tu actitud determina tu altitud.",
-      "No te detengas hasta estar orgulloso.",
-      "La disciplina es el puente entre metas y logros.",
-      "El fracaso es la oportunidad de comenzar de nuevo con más inteligencia.",
-      "La rutina es enemiga de la excelencia.",
-      "La acción es la clave fundamental de todo éxito.",
-      "No esperes. El tiempo nunca será justo.",
-      "Si puedes soñarlo, puedes lograrlo.",
-      "Cada gran logro comienza con la decisión de intentarlo.",
-      "La única limitación es la que tú mismo te pones.",
-      "Hoy es el primer día del resto de tu vida."
-    ];
-    const motivationalMessages = [...realQuotes];
-    for (let i = realQuotes.length; i < 400; i++) {
-      motivationalMessages.push(`Motivación ${i+1}: cada paso te acerca a tu meta.`);
+    // Minijuego 2: Reacción
+    let startTime;
+    function iniciarReaccion() {
+      const btn = document.getElementById('btnReaccion');
+      btn.disabled = true;
+      btn.textContent = "Espera...";
+      btn.style.backgroundColor = "#ff9800";
+
+      const delay = Math.floor(Math.random() * 3000) + 1000; // 1-4 segundos
+      setTimeout(() => {
+        btn.textContent = "¡AHORA!";
+        btn.style.backgroundColor = "#f44336";
+        btn.disabled = false;
+        startTime = new Date();
+        btn.onclick = medirReaccion;
+      }, delay);
     }
 
-    /* Mensajes de Año Nuevo */
-    const newYearMsgs = Array.from({length: 21}, (_, i) =>
-      `¡Feliz Año Nuevo! Semana ${i+1}: llena tus días de energía y objetivos claros.`
-    );
-
-    /* Sabías que */
-    const facts = [
-      "El corazón de una ballena azul es tan grande que un humano podría nadar por sus arterias.",
-      "Los pulpos tienen tres corazones y sangre de color azul.",
-      "Las abejas pueden reconocer rostros humanos.",
-      "Júpiter podría contener 1.300 Tierras en su interior.",
-      "Los árboles se comunican entre sí por señales químicas bajo tierra.",
-      "La luz del Sol tarda 8 minutos y 20 segundos en llegar a la Tierra.",
-      "Las medusas llevan más de 500 millones de años en el planeta.",
-      "Un solo rayo tiene energía para tostar 100.000 rebanadas de pan.",
-      "Las hormigas pueden levantar hasta 50 veces su propio peso.",
-      "Venus gira en sentido contrario a la mayoría de planetas."
-    ];
-
-    function random(arr) {
-      return arr[Math.floor(Math.random() * arr.length)];
+    function medirReaccion() {
+      const endTime = new Date();
+      const tiempo = endTime - startTime;
+      document.getElementById('resultado2').textContent = `¡Tu tiempo: ${tiempo} ms!`;
+      document.getElementById('btnReaccion').onclick = iniciarReaccion;
+      document.getElementById('btnReaccion').textContent = "Reintentar";
+      document.getElementById('btnReaccion').style.backgroundColor = "#4CAF50";
     }
 
-    function showFact() {
-      document.getElementById('fact').textContent = "¿Sabías que?: " + random(facts);
+    // Mostrar/ocultar info de juegos
+    function toggleInfo(id) {
+      const info = document.getElementById(`info${id}`);
+      info.style.display = info.style.display === 'block' ? 'none' : 'block';
     }
-
-    /* Actualiza reloj y provoca animación */
-    const clockEl = document.getElementById('clock');
-    function updateClock() {
-      const now = new Date();
-      const h = String(now.getHours()).padStart(2,'0');
-      const m = String(now.getMinutes()).padStart(2,'0');
-      const s = String(now.getSeconds()).padStart(2,'0');
-      const ms = String(now.getMilliseconds()).padStart(3,'0');
-      const d = String(now.getDate()).padStart(2,'0');
-      const mo = String(now.getMonth()+1).padStart(2,'0');
-      const y = now.getFullYear();
-      clockEl.innerHTML = 
-        `${h}<span class="colon">:</span>` +
-        `${m}<span class="colon">:</span>` +
-        `${s}<span class="colon">:</span>` +
-        `${ms}&nbsp;&nbsp;${d}/${mo}/${y}`;
-      // Animación de pulso
-      clockEl.classList.add('tick');
-      setTimeout(() => clockEl.classList.remove('tick'), 100);
-    }
-
-    /* Mensaje motivacional */
-    const msgEl = document.getElementById('message');
-    function updateMessage() {
-      const now = new Date();
-      const month = now.getMonth()+1;
-      const day = now.getDate();
-      const pool = (month === 1 && day <= 21) ? newYearMsgs : motivationalMessages;
-      msgEl.textContent = random(pool);
-      // Forzar animación restart
-      msgEl.style.animation = 'none';
-      requestAnimationFrame(() => {
-        msgEl.style.animation = '';
-      });
-    }
-
-    /* Inicialización */
-    applySeason();
-    showFact();
-    updateClock();
-    updateMessage();
-
-    setInterval(updateClock, 10);
-    setInterval(updateMessage, 60_000);
   </script>
 </body>
 </html>
